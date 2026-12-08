@@ -15,7 +15,28 @@ a{color:inherit}
 .skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;z-index:9;background:#fff;padding:10px 16px}
 
 /* top */
-.hero{position:relative;background:linear-gradient(#FFC2A6,#FFE4D6 45%,var(--paper) 80%);overflow:hidden;text-align:center}
+.hero{--r:clamp(300px,44vw,620px);--turn:60s;position:relative;isolation:isolate;background:#FFC2A6 linear-gradient(rgba(255,252,250,0),rgba(255,252,250,.6) 62%,var(--paper));overflow:hidden;text-align:center;animation:sky var(--turn) linear infinite}
+@keyframes sky{0%,8%,94%,100%{background-color:#FFBFA3}14%,30%{background-color:#9AD6F8}36%,50%{background-color:#C6C4EE}56%,70%{background-color:#FFCF7D}76%,90%{background-color:#86DDEA}}
+.sky img{position:absolute;z-index:-1;left:0;width:130px;opacity:.95;animation:drift 70s linear infinite}
+.sky img:nth-child(1){top:27%;animation-delay:-12s}.sky img:nth-child(2){top:41%;width:90px;animation-duration:95s;animation-delay:-60s}.sky img:nth-child(3){top:34%;width:100px;animation-duration:82s;animation-delay:-38s}
+.sky img:nth-child(4){top:37%;width:190px;opacity:1;animation:fly 34s linear infinite;animation-delay:-6s}
+@keyframes drift{from{transform:translateX(110vw)}to{transform:translateX(-160px)}}
+@keyframes fly{from{transform:translate(-220px,0)}50%{transform:translate(50vw,-26px)}to{transform:translate(110vw,0)}}
+.ground{position:relative;width:100%;height:0;z-index:-1;pointer-events:none}.ground.near{z-index:2}
+.spin{position:absolute;left:calc(50% - var(--r)*1.5);top:calc(var(--r)*-.58 - 16px);width:calc(var(--r)*3);height:calc(var(--r)*3);animation:spin var(--turn) linear infinite;will-change:transform}
+@keyframes spin{to{transform:rotate(-360deg)}}
+.globe{width:100%;height:100%}
+.spin i{--u:calc(var(--r)/600);position:absolute;left:50%;top:50%;width:0;height:0;transform:rotate(var(--a)) translateY(calc(var(--r)*-1 + var(--d)*var(--u)))}
+.spin i img{position:absolute;max-width:none;width:calc(84*var(--k)*var(--u));left:calc(-42*var(--k)*var(--u));bottom:0;transform-origin:50% 92%;animation:hop 1.6s ease-in-out infinite;animation-delay:calc(var(--t)*-1.6s)}
+.spin i img.flip{animation-name:hopl}
+.spin .coach img{animation:rumble .5s steps(2) infinite}
+@keyframes hop{0%,50%,100%{transform:none}8%,44%{transform:scale(1.08,.9)}25%{transform:translateY(-22%) rotate(5deg)}}
+@keyframes hopl{0%,50%,100%{transform:scaleX(-1)}8%,44%{transform:scale(-1.08,.9)}25%{transform:translateY(-22%) scaleX(-1) rotate(5deg)}}
+@keyframes rumble{50%{transform:translateY(-2px)}}
+.hero.gasp .spin i:not(.coach) img{animation-duration:.42s}
+.hero.off,.hero.off *{animation-play-state:paused!important}
+.pet{animation:waddle .9s ease-in-out infinite;transform-origin:50% 95%}
+@keyframes waddle{0%,100%{transform:rotate(-2.4deg)}50%{transform:rotate(2.4deg)}25%,75%{transform:translateY(-5px)}}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px 0}
 .logo{font:400 27px/1 Lilita,sans-serif;text-decoration:none;display:inline-block;padding:8px 0}
 .soon{background:var(--ink);color:#fff;font-weight:800;border-radius:99px;padding:8px 18px;font-size:16px;white-space:nowrap}
@@ -33,15 +54,14 @@ h1{font-size:clamp(46px,6.2vw,80px)}
 #bird.drop{animation:drop .55s cubic-bezier(.3,1.5,.5,1)}
 @keyframes shout{20%{transform:scale(1.1,.92)}45%{transform:scale(.93,1.1) rotate(-4deg)}70%{transform:scale(1.04,.97) rotate(4deg)}}
 @keyframes drop{0%{transform:translateY(-46px)}60%{transform:scale(1.12,.86)}}
-.ask{position:relative;width:min(900px,100%);padding-top:26px}
-.ask::before,.hill::before{content:"";position:absolute;z-index:-1;left:50%;width:max(116vw,900px);transform:translateX(-50%)}
-.ask::before{top:-36px;bottom:-60px;background:linear-gradient(#E9583F,#CF3B29);border-radius:50% 50% 0 0/90px 90px 0 0}
-.ask>p{font-weight:800;margin-bottom:12px;color:#fff;background:#B8301F;display:inline-block;padding:3px 16px;border-radius:99px}
-.chips{display:grid;gap:12px;grid-template-columns:repeat(4,1fr)}
+.ask{position:relative;z-index:3;width:min(540px,100%);padding-top:calc(var(--r)*.075 + 34px)}
+.hill::before{content:"";position:absolute;z-index:-1;left:50%;width:max(116vw,900px);transform:translateX(-50%)}
+.ask>p{font-weight:800;margin-bottom:12px;color:#fff;background:var(--ink);display:inline-block;padding:3px 16px;border-radius:99px}
+.chips{display:grid;gap:12px;grid-template-columns:1fr 1fr}
 .ask>.btn{display:block;width:min(360px,100%);margin:0 auto}
-.btn{font:800 17px/1.2 Nunito,sans-serif;color:var(--ink);background:#fff;border:0;box-shadow:0 5px #8E2216;border-radius:18px;padding:12px 14px;min-height:58px;cursor:pointer;width:100%}
-.btn:hover:not(:disabled){background:#FFEDE4}.btn:active:not(:disabled){transform:translateY(4px);box-shadow:0 1px #8E2216}
-.btn:disabled{background:#F0A493;cursor:default;text-decoration:line-through}
+.btn{font:800 17px/1.2 Nunito,sans-serif;color:var(--ink);background:#fff;border:0;box-shadow:0 5px rgba(42,34,64,.5);border-radius:18px;padding:12px 14px;min-height:58px;cursor:pointer;width:100%}
+.btn:hover:not(:disabled){background:#FFEDE4}.btn:active:not(:disabled){transform:translateY(4px);box-shadow:0 1px rgba(42,34,64,.5)}
+.btn:disabled{background:#D9D3DD;cursor:default;text-decoration:line-through}
 .btn.main{background:var(--yellow);font:400 22px/1.2 Lilita,sans-serif}.btn.main:hover{background:#FFD766}
 .hero :focus-visible{outline-color:#fff}
 [hidden]{display:none!important}
@@ -106,7 +126,7 @@ footer small{font-size:16px;flex-basis:100%;opacity:.8}
  .logo{font-size:23px}.top .soon{font-size:14px;padding:7px 13px}
  .bubble{padding:10px 18px;min-height:80px}
  .chips{grid-template-columns:1fr 1fr}
- .ask::before{border-radius:50% 50% 0 0/46px 46px 0 0}
+ .sky img{width:74px}.sky img:nth-child(4){width:120px;top:46%}.sky img:nth-child(1){top:50%}.sky img:nth-child(2){top:56%;width:60px}.sky img:nth-child(3){top:53%;width:54px}
  .steps,.two{grid-template-columns:1fr}
  .how::before{height:74%}.steps{gap:56px;margin-top:40px}
  .stairs{grid-template-columns:1fr;padding:0}
@@ -116,5 +136,5 @@ footer small{font-size:16px;flex-basis:100%;opacity:.8}
  .stairs h3{font-size:21px}
  .page header img{width:120px;bottom:-5px;right:-14px}.page h1{max-width:5.5em}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#bird{animation:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#bird,.hero,.hero *{animation:none!important}.sky img:nth-child(1){transform:translateX(8vw)}.sky img:nth-child(2){transform:translateX(78vw)}.sky img:nth-child(n+3){display:none}}
 @media(max-width:350px){.top{flex-wrap:wrap}}

@@ -30,11 +30,11 @@ function pick(text = 'Give him a worry:') {
   show(text, box);
 }
 function shout(i) {
-  used.add(i); say.textContent = `${WORRIES[i][1]} “${WORRIES[i][0].toUpperCase()}!”`; move('shout'); feel(1);
+  used.add(i); say.textContent = `${WORRIES[i][1]} “${WORRIES[i][0].toUpperCase()}!”`; move('shout'); feel(1); $('hero').classList.add('gasp');
   show('Later, you open the envelope.', button('Did it happen?', () => nope(i), true));
 }
 function nope(i) {
-  wrong++; feel(2); move('drop');
+  wrong++; $('hero').classList.remove('gasp'); feel(2); move('drop');
   if (wrong < 4) { say.textContent = WORRIES[i][2]; return pick(`It didn’t happen. He’s now ${TITLES[wrong]}.`); }
   feel(3); say.textContent = 'I quit. I bought a shirt.';
   show('He’s retired. In the app, it takes 30 wrong guesses.', button('Hire him back', () => { wrong = 0; used.clear(); feel(1); move('drop'); say.textContent = 'I’m Gerald. I have NEVER been wrong.'; pick(); }, true));
@@ -71,3 +71,6 @@ if (!calm) addEventListener('load', async () => {
 // The phones play only while you can see them.
 const films = new IntersectionObserver(es => es.forEach(({ target: v, isIntersecting: on }) => on ? v.play().catch(() => {}) : v.pause()), { threshold: .25 });
 document.querySelectorAll('.phone video').forEach(v => calm ? v.controls = true : films.observe(v));
+
+// The world stops turning when you can't see it.
+new IntersectionObserver(([e]) => $('hero').classList.toggle('off', !e.isIntersecting)).observe($('hero'));
