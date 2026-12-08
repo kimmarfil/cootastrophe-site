@@ -10,8 +10,11 @@ const TITLES = ['Chief Prophet of Doom', 'Regional Prophet of Doom', 'Assistant 
 const ALTS = ['A worried pigeon in a tinfoil hat, holding a sign that says DOOM', 'The pigeon, with a crumpled hat', 'The pigeon, whose sign now says DOOM with a question mark', 'The pigeon, whose sign now says DOOM, probably not', 'The pigeon, retired in a Hawaiian shirt'];
 let wrong = 0, used = new Set();
 for (let i = 1; i < 5; i++) new Image().src = `img/bird-0-${i}.webp`;
-const move = how => { bird.className = ''; void bird.offsetWidth; bird.className = how; };
-const look = () => { bird.src = `img/bird-0-${wrong}.webp`; bird.alt = ALTS[wrong]; };
+const move = how => { bird.className = bird.className.replace(/ ?(shout|drop)/, ''); void bird.offsetWidth; bird.classList.add(how); };
+const still = bird.querySelector('img');
+let hero = null, mood = 1;                                        // hero: Gerald's animation, once it has loaded
+const feel = m => { mood = m; look(); };
+const look = () => { still.src = `img/bird-0-${wrong}.webp`; still.alt = ALTS[wrong]; hero?.({ career: wrong, mood }); };
 function button(text, press, main) {
   const b = document.createElement('button'); b.className = main ? 'btn main' : 'btn'; b.type = 'button'; b.textContent = text; b.onclick = press; return b;
 }
@@ -27,13 +30,44 @@ function pick(text = 'Give him a worry:') {
   show(text, box);
 }
 function shout(i) {
-  used.add(i); say.textContent = `${WORRIES[i][1]} “${WORRIES[i][0].toUpperCase()}!”`; move('shout');
+  used.add(i); say.textContent = `${WORRIES[i][1]} “${WORRIES[i][0].toUpperCase()}!”`; move('shout'); feel(1);
   show('Later, you open the envelope.', button('Did it happen?', () => nope(i), true));
 }
 function nope(i) {
-  wrong++; look(); move('drop');
+  wrong++; feel(2); move('drop');
   if (wrong < 4) { say.textContent = WORRIES[i][2]; return pick(`It didn’t happen. He’s now ${TITLES[wrong]}.`); }
-  say.textContent = 'I quit. I bought a shirt.';
-  show('He’s retired. In the app, it takes 30 wrong guesses.', button('Hire him back', () => { wrong = 0; used.clear(); look(); move('drop'); say.textContent = 'I’m Gerald. I have NEVER been wrong.'; pick(); }, true));
+  feel(3); say.textContent = 'I quit. I bought a shirt.';
+  show('He’s retired. In the app, it takes 30 wrong guesses.', button('Hire him back', () => { wrong = 0; used.clear(); feel(1); move('drop'); say.textContent = 'I’m Gerald. I have NEVER been wrong.'; pick(); }, true));
 }
 pick();
+
+const POKES = ['Don’t poke the prophet.', 'That’s assault. On a pigeon.', 'I felt that coming.', 'My feathers!', 'The hat is not a button.'];
+let pokes = 0;
+$('pet').onclick = () => { say.textContent = wrong === 4 ? 'I’m on vacation.' : POKES[pokes++ % POKES.length]; move('shout'); };
+
+// The same animated Gerald as the app. Until it loads, or if it can't, the pictures stay.
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (!calm) addEventListener('load', async () => {
+  try {
+    await new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'rive/rive.js'; s.onload = ok; s.onerror = no; document.head.append(s); });
+    const R = window.rive; R.RuntimeLoader.setWasmUrl('rive/rive.wasm');
+    const buffer = await fetch('rive/pigeon.riv').then(r => r.ok ? r.arrayBuffer() : Promise.reject(r.status));
+    const seen = new IntersectionObserver(es => es.forEach(e => e.target.run?.(e.isIntersecting)), { rootMargin: '60px' });
+    const wake = (box, start) => new Promise(done => {
+      const canvas = document.createElement('canvas'); canvas.setAttribute('aria-hidden', 'true'); box.append(canvas);
+      const set = vals => { for (const k in vals) { const p = r.viewModelInstance?.number(k); if (p) p.value = vals[k]; } };
+      const r = new R.Rive({ buffer, canvas, stateMachine: 'Main', autoplay: true, autoBind: true, layout: new R.Layout({ fit: R.Fit.Contain }), onLoad() {
+        r.resizeDrawingSurfaceToCanvas(); set({ bird: 0, lookY: 0, envelope: 0, ...start() });
+        new ResizeObserver(() => r.resizeDrawingSurfaceToCanvas()).observe(canvas);
+        box.run = on => on ? r.startRendering() : r.stopRendering(); seen.observe(box);
+        setTimeout(() => { box.classList.add('live'); done(set); }, 150);
+      }, onLoadError: () => canvas.remove() });
+    });
+    wake(bird, () => ({ career: wrong, mood })).then(set => { hero = set; look(); });
+    document.querySelectorAll('[data-stage]').forEach(b => wake(b, () => ({ career: +b.dataset.stage, mood: [1, 0, 2, 2, 3][b.dataset.stage] })));
+  } catch (e) { console.warn('Animation', e); }
+});
+
+// The phones play only while you can see them.
+const films = new IntersectionObserver(es => es.forEach(({ target: v, isIntersecting: on }) => on ? v.play().catch(() => {}) : v.pause()), { threshold: .25 });
+document.querySelectorAll('.phone video').forEach(v => calm ? v.controls = true : films.observe(v));

@@ -11,7 +11,7 @@
 <meta property="og:image" content="https://cootastrophe.kgmstudio.ca/img/share.jpg">
 <meta property="og:url" content="https://cootastrophe.kgmstudio.ca/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#D63F2C">
+<meta name="theme-color" content="#FFC2A6">
 <link rel="icon" href="img/icon.png">
 <link rel="apple-touch-icon" href="img/icon.png">
 <link rel="stylesheet" href="style.css">
@@ -21,34 +21,32 @@
 <header class="hero">
 <div class="wrap">
 <div class="top"><a class="logo" href="./">Cootastrophe</a><span class="soon">Coming soon to iPhone</span></div>
-<div class="stage">
-<div class="pitch"><h1>Let a pigeon worry for you.</h1><p>Tell him what you’re scared will happen. He’ll predict the worst and seal it in an envelope. When the day comes, you’ll find out if he was right.</p></div>
+<div class="pitch"><h1>Let a pigeon worry for you.</h1><p>He predicts the worst. You find out how often he’s wrong.</p></div>
 <div class="show">
 <div class="bubble" id="say" aria-live="polite">I’m Gerald. I have NEVER been wrong.</div>
-<img id="bird" src="img/bird-0-0.webp" width="440" height="460" alt="A worried pigeon in a tinfoil hat, holding a sign that says DOOM">
+<button class="pet" id="pet" type="button" aria-label="Poke Gerald"><span id="bird" class="bird"><img src="img/bird-0-0.webp" width="440" height="460" alt="A worried pigeon in a tinfoil hat, holding a sign that says DOOM"></span></button>
 <div class="ask" id="ask" hidden></div>
-</div>
 </div>
 </div>
 </header>
 <main id="main">
-<section class="how"><div class="wrap">
+<section class="how hill"><div class="wrap">
 <h2>Worry now. Check later.</h2>
 <ol class="steps">
-<li><img src="img/shot-1.webp" width="780" height="1560" loading="lazy" alt="The app: the pigeon shouts the worry back, above a slider asking how sure you are"><h3>Tell him your worry</h3><p>Say what you think will happen and how sure you are. He’ll make it sound ridiculous.</p></li>
-<li><img src="img/shot-2.webp" width="780" height="1560" loading="lazy" alt="The app: the pigeon holds a sealed envelope and tells you to go outside"><h3>Let him hold it</h3><p>He seals it in an envelope until the day you’ll know. Then he tells you to leave.</p></li>
-<li><img src="img/shot-3.webp" width="780" height="1560" loading="lazy" alt="The app: the pigeon makes an excuse after the worry didn’t happen"><h3>Find out he was wrong</h3><p>Open it and say what happened. He keeps score, and he hates it.</p></li>
+<li><div class="phone"><video src="img/app-1.mp4" poster="img/app-1.webp" width="604" height="1312" muted loop playsinline preload="none" aria-label="The app: tap the pigeon in the menu bar, type a worry, and he shouts it back"></video><svg viewBox="0 0 402 874" aria-hidden="true"><rect x="138.5" y="14" width="125" height="37" rx="18.5" fill="#000"/><circle cx="244" cy="32.5" r="6" fill="#12132a"/><g fill="#2A2240"><text x="70" y="39" text-anchor="middle" font-size="18" font-weight="700">9:41</text><rect x="298" y="33" width="3.6" height="6" rx="1"/><rect x="303.6" y="30" width="3.6" height="9" rx="1"/><rect x="309.2" y="27" width="3.6" height="12" rx="1"/><rect x="314.8" y="24" width="3.6" height="15" rx="1"/><rect x="354" y="26.5" width="20" height="10" rx="2.6"/><path d="M379 29.5v4.5a2.6 2.6 0 0 0 0-4.5z"/></g><rect x="351.5" y="24" width="25" height="15" rx="4.8" fill="none" stroke="#2A2240" stroke-opacity=".45"/><g fill="none" stroke="#2A2240" stroke-width="2.7"><path d="M325.5 29.3a13 13 0 0 1 19 0M329.2 32.9a7.8 7.8 0 0 1 11.6 0"/></g><path d="M335 39.5l-3.3-3.4a4.6 4.6 0 0 1 6.6 0z" fill="#2A2240"/><rect x="131" y="861" width="140" height="5" rx="2.5" fill="#fff" fill-opacity=".85"/></svg></div><h3>Tell him your worry</h3><p>He’ll make it sound ridiculous.</p></li>
+<li><div class="phone"><video src="img/app-2.mp4" poster="img/app-2.webp" width="604" height="1312" muted loop playsinline preload="none" aria-label="The app: the pigeon seals the worry in an envelope and keeps it with the others"></video><svg viewBox="0 0 402 874" aria-hidden="true"><rect x="138.5" y="14" width="125" height="37" rx="18.5" fill="#000"/><circle cx="244" cy="32.5" r="6" fill="#12132a"/><g fill="#2A2240"><text x="70" y="39" text-anchor="middle" font-size="18" font-weight="700">9:41</text><rect x="298" y="33" width="3.6" height="6" rx="1"/><rect x="303.6" y="30" width="3.6" height="9" rx="1"/><rect x="309.2" y="27" width="3.6" height="12" rx="1"/><rect x="314.8" y="24" width="3.6" height="15" rx="1"/><rect x="354" y="26.5" width="20" height="10" rx="2.6"/><path d="M379 29.5v4.5a2.6 2.6 0 0 0 0-4.5z"/></g><rect x="351.5" y="24" width="25" height="15" rx="4.8" fill="none" stroke="#2A2240" stroke-opacity=".45"/><g fill="none" stroke="#2A2240" stroke-width="2.7"><path d="M325.5 29.3a13 13 0 0 1 19 0M329.2 32.9a7.8 7.8 0 0 1 11.6 0"/></g><path d="M335 39.5l-3.3-3.4a4.6 4.6 0 0 1 6.6 0z" fill="#2A2240"/><rect x="131" y="861" width="140" height="5" rx="2.5" fill="#fff" fill-opacity=".85"/></svg></div><h3>Let him hold it</h3><p>He seals it until the day you’ll know.</p></li>
+<li><div class="phone"><video src="img/app-3.mp4" poster="img/app-3.webp" width="604" height="1312" muted loop playsinline preload="none" aria-label="The app: the envelope opens, the worry didn’t happen, and the pigeon makes an excuse"></video><svg viewBox="0 0 402 874" aria-hidden="true"><rect x="138.5" y="14" width="125" height="37" rx="18.5" fill="#000"/><circle cx="244" cy="32.5" r="6" fill="#12132a"/><g fill="#2A2240"><text x="70" y="39" text-anchor="middle" font-size="18" font-weight="700">9:41</text><rect x="298" y="33" width="3.6" height="6" rx="1"/><rect x="303.6" y="30" width="3.6" height="9" rx="1"/><rect x="309.2" y="27" width="3.6" height="12" rx="1"/><rect x="314.8" y="24" width="3.6" height="15" rx="1"/><rect x="354" y="26.5" width="20" height="10" rx="2.6"/><path d="M379 29.5v4.5a2.6 2.6 0 0 0 0-4.5z"/></g><rect x="351.5" y="24" width="25" height="15" rx="4.8" fill="none" stroke="#2A2240" stroke-opacity=".45"/><g fill="none" stroke="#2A2240" stroke-width="2.7"><path d="M325.5 29.3a13 13 0 0 1 19 0M329.2 32.9a7.8 7.8 0 0 1 11.6 0"/></g><path d="M335 39.5l-3.3-3.4a4.6 4.6 0 0 1 6.6 0z" fill="#2A2240"/><rect x="131" y="861" width="140" height="5" rx="2.5" fill="#fff" fill-opacity=".85"/></svg></div><h3>Find out he was wrong</h3><p>He keeps score, and he hates it.</p></li>
 </ol>
 </div></section>
 <section class="career">
-<div class="wrap"><h2>Watch his career fall apart</h2><p class="lead">Every worry that doesn’t happen counts against him. Get enough wrong, and he’s demoted.</p></div>
-<ol class="stairs">
-<li style="--h:340px;--c:#8E2F3B;--i:0"><img src="img/bird-0-0.webp" width="440" height="460" alt="" loading="lazy"><div><h3>Chief Prophet of Doom</h3><p>Has never been wrong. Just ask him.</p></div></li>
-<li style="--h:280px;--c:#7F3350;--i:1"><img src="img/bird-0-1.webp" width="440" height="460" alt="" loading="lazy"><div><h3>Regional Prophet of Doom</h3><p>Wrong 3 times. Blames the puddle.</p></div></li>
-<li style="--h:220px;--c:#65385F;--i:2"><img src="img/bird-0-2.webp" width="440" height="460" alt="" loading="lazy"><div><h3>Assistant Prophet</h3><p>Wrong 7 times. Starting to wonder.</p></div></li>
-<li style="--h:175px;--c:#4B3A6B;--i:3"><img src="img/bird-0-3.webp" width="440" height="460" alt="" loading="lazy"><div><h3>Unpaid Intern</h3><p>Wrong 15 times. Gets the coffee.</p></div></li>
-<li style="--h:140px;--c:#1B6E74;--i:4"><img src="img/bird-0-4.webp" width="440" height="460" alt="" loading="lazy"><div><h3>Retired</h3><p>Wrong 30 times. Bought a shirt.</p></div></li>
-</ol>
+<div class="wrap"><h2>Watch his career fall apart</h2><p class="lead">Every worry that doesn’t happen counts against him.</p></div>
+<div class="panel"><ol class="stairs">
+<li style="--h:340px;--c:#8E2F3B;--i:0"><span class="bird" data-stage="0"><img src="img/bird-0-0.webp" width="440" height="460" alt="" loading="lazy"></span><div><h3>Chief Prophet of Doom</h3><p>Has never been wrong. Just ask him.</p></div></li>
+<li style="--h:280px;--c:#7F3350;--i:1"><span class="bird" data-stage="1"><img src="img/bird-0-1.webp" width="440" height="460" alt="" loading="lazy"></span><div><h3>Regional Prophet of Doom</h3><p>Wrong 3 times. Blames the puddle.</p></div></li>
+<li style="--h:220px;--c:#65385F;--i:2"><span class="bird" data-stage="2"><img src="img/bird-0-2.webp" width="440" height="460" alt="" loading="lazy"></span><div><h3>Assistant Prophet</h3><p>Wrong 7 times. Starting to wonder.</p></div></li>
+<li style="--h:175px;--c:#4B3A6B;--i:3"><span class="bird" data-stage="3"><img src="img/bird-0-3.webp" width="440" height="460" alt="" loading="lazy"></span><div><h3>Unpaid Intern</h3><p>Wrong 15 times. Gets the coffee.</p></div></li>
+<li style="--h:140px;--c:#1B6E74;--i:4"><span class="bird" data-stage="4"><img src="img/bird-0-4.webp" width="440" height="460" alt="" loading="lazy"></span><div><h3>Retired</h3><p>Wrong 30 times. Bought a shirt.</p></div></li>
+</ol></div>
 </section>
 <section class="why"><div class="wrap">
 <h2>Why we made a pigeon for this</h2>
