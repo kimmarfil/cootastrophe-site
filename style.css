@@ -76,12 +76,13 @@ section h2{text-align:center}.why h2{max-width:none}
 /* why, private, kind */
 .why{padding-top:0}
 .why .wrap{max-width:760px;text-align:center}
-.why p{font-size:clamp(19px,1.7vw,21px);margin-top:1em;text-wrap:pretty}
+.why p{font-size:clamp(19px,1.7vw,21px);margin-top:1em;text-wrap:balance}
 .kind{background:#EAF5FD}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(44px,7vw,100px)}
 .two>div{text-align:center}
 .two img{width:72px;margin:0 auto 16px}
 .two h2{font-size:clamp(30px,3.6vw,42px);margin-bottom:14px}
+.two p{text-wrap:balance}
 .two p+p{margin-top:1em}
 footer :focus-visible{outline-color:var(--yellow)}
 footer{background:var(--ink);color:#fff;padding:48px 0}
