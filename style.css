@@ -94,7 +94,6 @@ section h2{text-align:center}.why h2{max-width:none}
 .stairs p,.ask>p{text-wrap:balance}
 .stairs p{font-size:16px;line-height:1.35;margin-top:6px}
 /* why, private, kind */
-.why{padding-top:0}
 .why .wrap{max-width:760px;text-align:center}
 .why p{font-size:clamp(19px,1.7vw,21px);margin-top:1em;text-wrap:balance}
 .kind{background:#EAF5FD}
@@ -126,9 +125,9 @@ a.soon{text-decoration:none}a.soon:hover{background:#3d335c}
 .plus{background:#FFE9DE}
 .plus .two{align-items:center}
 .plus .two>div{text-align:left}
-.plus .crab img{width:min(340px,80%);margin:0 auto}
+.plus .crab img{width:min(340px,80%);margin:0 auto;aspect-ratio:440/300;object-fit:cover;object-position:bottom} /* the picture has empty sky on top */
 .plus h2{text-align:left}
-.plus .next{display:inline-block;background:var(--plum);color:#fff;font-size:.75em;font-weight:700;padding:1px 8px;border-radius:99px;vertical-align:.1em;margin-right:2px}
+.plus .next{display:inline-block;background:var(--yellow);color:var(--ink);border:2px solid var(--ink);font:900 12px/1 Nunito,sans-serif;text-transform:uppercase;letter-spacing:.06em;white-space:nowrap;padding:4px 9px 3px;border-radius:99px;vertical-align:.18em;margin:0 3px}
 .plus ul{margin:14px 0;padding-left:1.1em}.plus li{margin-bottom:.4em}
 /* last call */
 .last{text-align:center;padding:clamp(64px,8vw,100px) 0}
