@@ -111,6 +111,28 @@ footer nav{display:flex;flex-wrap:wrap;gap:4px 26px}
 footer nav a{padding:10px 0}
 footer small{font-size:16px;flex-basis:100%;opacity:.8}
 
+/* getting the app */
+a.soon{text-decoration:none}a.soon:hover{background:#3d335c}
+.btn.get{display:inline-block;width:auto;text-decoration:none;padding:16px 30px}
+.pitch .for{display:block;margin:10px 0 18px;font-size:15px;opacity:.8}
+/* daily doom */
+.doom{background:var(--night);color:#fff}
+.doom .lead{max-width:32em}
+.card{display:flex;align-items:center;gap:18px;width:min(620px,100%);margin:40px auto 0;background:#fff;color:var(--ink);border:4px solid var(--ink);border-bottom-width:9px;border-radius:30px;padding:18px 26px 18px 10px}
+.card img{width:130px;flex:none}
+.card small{font-weight:800;font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--red)}
+.card blockquote{margin:4px 0 0;font:400 clamp(23px,2.6vw,30px)/1.2 Lilita,sans-serif;text-wrap:balance}
+/* plus */
+.plus{background:#FFE9DE}
+.plus .two{align-items:center}
+.plus .two>div{text-align:left}
+.plus .crab img{width:min(340px,80%);margin:0 auto}
+.plus h2{text-align:left}
+.plus ul{margin:14px 0;padding-left:1.1em}.plus li{margin-bottom:.4em}
+/* last call */
+.last{text-align:center;padding:clamp(64px,8vw,100px) 0}
+.last h2{margin-bottom:26px}
+
 /* privacy and support */
 .page header{background:linear-gradient(#FFC2A6,#FFE4D6);border-bottom:18px solid var(--red);overflow:hidden}
 .page header .wrap{position:relative;padding-bottom:34px}
@@ -135,6 +157,8 @@ footer small{font-size:16px;flex-basis:100%;opacity:.8}
  .stairs div{height:auto;background:none;text-align:left;padding:14px 0}
  .stairs h3{font-size:21px}
  .page header img{width:120px;bottom:-5px;right:-14px}.page h1{max-width:5.5em}
+ .card{flex-direction:column;text-align:center;padding:14px 20px 22px}.card img{width:110px}
+ .plus .two>div,.plus h2{text-align:center}.plus ul{text-align:left;display:inline-block}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#bird,.hero,.hero *{animation:none!important}.sky img:nth-child(1){transform:translateX(8vw)}.sky img:nth-child(2){transform:translateX(78vw)}.sky img:nth-child(n+3){display:none}}
 @media(max-width:350px){.top{flex-wrap:wrap}}

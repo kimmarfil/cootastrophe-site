@@ -74,3 +74,6 @@ document.querySelectorAll('.phone video').forEach(v => calm ? v.controls = true 
 
 // The world stops turning when you can't see it.
 new IntersectionObserver(([e]) => $('hero').classList.toggle('off', !e.isIntersecting)).observe($('hero'));
+
+// Today's doom: one of the app's everyday dooms, the same for everybody that day.
+{ const l = window.DOOMS, el = $('doom'); if (l?.length && el) { const n = Math.round(Date.UTC(new Date().getFullYear(), new Date().getMonth(), new Date().getDate()) / 864e5); el.textContent = l[n * 31 % l.length]; } }
