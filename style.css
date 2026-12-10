@@ -111,6 +111,8 @@ footer nav a{padding:10px 0}
 footer small{font-size:16px;flex-basis:100%;opacity:.8}
 
 /* getting the app */
+a.store{display:inline-block;line-height:0;border-radius:10px}a.store img{height:60px;width:auto}.top a.store img{height:40px}
+a.store:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
 a.soon{text-decoration:none}a.soon:hover{background:#3d335c}
 .btn.get{display:inline-block;width:auto;text-decoration:none;padding:16px 30px}
 .pitch .for{display:block;margin:10px 0 18px;font-size:15px;opacity:.8}
