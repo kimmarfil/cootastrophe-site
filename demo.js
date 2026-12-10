@@ -12,7 +12,7 @@ let wrong = 0, used = new Set();
 for (let i = 1; i < 5; i++) new Image().src = `img/bird-0-${i}.webp`;
 const move = how => { bird.className = bird.className.replace(/ ?(shout|drop)/, ''); void bird.offsetWidth; bird.classList.add(how); };
 const still = bird.querySelector('img');
-let hero = null, mood = 1;                                        // hero: Gerald's animation, once it has loaded
+let hero = null, mood = 0;                                        // hero: Gerald's animation, once it has loaded
 const feel = m => { mood = m; look(); };
 const look = () => { still.src = `img/bird-0-${wrong}.webp`; still.alt = ALTS[wrong]; hero?.({ career: wrong, mood }); };
 function button(text, press, main) {
@@ -30,14 +30,14 @@ function pick(text = 'Give him a worry:') {
   show(text, box);
 }
 function shout(i) {
-  used.add(i); say.textContent = `${WORRIES[i][1]} “${WORRIES[i][0].toUpperCase()}!”`; move('shout'); feel(1); $('hero').classList.add('gasp');
+  used.add(i); say.textContent = `${WORRIES[i][1]} “${WORRIES[i][0].toUpperCase()}!”`; move('shout'); feel(0);
   show('Later, you open the envelope.', button('Did it happen?', () => nope(i), true));
 }
 function nope(i) {
-  wrong++; $('hero').classList.remove('gasp'); feel(2); move('drop');
+  wrong++; feel(2); move('drop');
   if (wrong < 4) { say.textContent = WORRIES[i][2]; return pick(`It didn’t happen. He’s now ${TITLES[wrong]}.`); }
   feel(3); say.textContent = 'I quit. I bought a shirt.';
-  show('He’s retired. In the app, it takes 30 wrong guesses.', button('Hire him back', () => { wrong = 0; used.clear(); feel(1); move('drop'); say.textContent = 'I’m Gerald. I have NEVER been wrong.'; pick(); }, true));
+  show('He’s retired. In the app, it takes 30 wrong guesses.', button('Hire him back', () => { wrong = 0; used.clear(); feel(0); move('drop'); say.textContent = 'I’m Gerald. I have NEVER been wrong.'; pick(); }, true));
 }
 pick();
 
@@ -64,7 +64,7 @@ if (!calm) addEventListener('load', async () => {
       }, onLoadError: () => canvas.remove() });
     });
     wake(bird, () => ({ career: wrong, mood })).then(set => { hero = set; look(); });
-    document.querySelectorAll('[data-stage]').forEach(b => wake(b, () => ({ career: +b.dataset.stage, mood: [1, 0, 2, 2, 3][b.dataset.stage] })));
+    document.querySelectorAll('[data-stage]').forEach(b => wake(b, () => ({ career: +b.dataset.stage, mood: [0, 0, 2, 2, 3][b.dataset.stage] })));
   } catch (e) { console.warn('Animation', e); }
 });
 
@@ -72,8 +72,14 @@ if (!calm) addEventListener('load', async () => {
 const films = new IntersectionObserver(es => es.forEach(({ target: v, isIntersecting: on }) => on ? v.play().catch(() => {}) : v.pause()), { threshold: .25 });
 document.querySelectorAll('.phone video').forEach(v => calm ? v.controls = true : films.observe(v));
 
-// The world stops turning when you can't see it.
-new IntersectionObserver(([e]) => $('hero').classList.toggle('off', !e.isIntersecting)).observe($('hero'));
+// The bar at the top turns solid once you scroll past the headline.
+new IntersectionObserver(([e]) => $('bar').classList.toggle('solid', !e.isIntersecting), { rootMargin: '-72px 0px 0px' }).observe(document.querySelector('.pitch h1'));
+
+// Sections ease in as you reach them. Without this script, or with reduced motion, everything just shows.
+if (!calm && 'IntersectionObserver' in window) {
+  const rise = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); rise.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
+  document.querySelectorAll('main section .wrap > *, .panel, .stairs li').forEach(el => { el.classList.add('rise'); rise.observe(el); });
+}
 
 // Today's doom: one of the app's everyday dooms, the same for everybody that day.
 { const l = window.DOOMS, el = $('doom'); if (l?.length && el) { const n = Math.round(Date.UTC(new Date().getFullYear(), new Date().getMonth(), new Date().getDate()) / 864e5); el.textContent = l[n * 31 % l.length]; } }
