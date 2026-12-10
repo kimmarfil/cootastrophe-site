@@ -12,8 +12,8 @@ let wrong = 0, used = new Set();
 for (let i = 1; i < 5; i++) new Image().src = `img/bird-0-${i}.webp`;
 const move = how => { bird.className = bird.className.replace(/ ?(shout|drop)/, ''); void bird.offsetWidth; bird.classList.add(how); };
 const still = bird.querySelector('img');
-let hero = null, mood = 0;                                        // hero: Gerald's animation, once it has loaded
-const feel = m => { mood = m; look(); };
+let hero = null; const mood = 0;                                  // hero: Gerald's animation, once it has loaded. Mood 0 is his calm look-around; the others flap
+const feel = () => look(); // his career changes his hat and sign, never his calm mood
 const look = () => { still.src = `img/bird-0-${wrong}.webp`; still.alt = ALTS[wrong]; hero?.({ career: wrong, mood }); };
 function button(text, press, main) {
   const b = document.createElement('button'); b.className = main ? 'btn main' : 'btn'; b.type = 'button'; b.textContent = text; b.onclick = press; return b;
@@ -30,14 +30,14 @@ function pick(text = 'Give him a worry:') {
   show(text, box);
 }
 function shout(i) {
-  used.add(i); say.textContent = `${WORRIES[i][1]} “${WORRIES[i][0].toUpperCase()}!”`; move('shout'); feel(0);
+  used.add(i); say.textContent = `${WORRIES[i][1]} “${WORRIES[i][0].toUpperCase()}!”`; move('shout'); feel();
   show('Later, you open the envelope.', button('Did it happen?', () => nope(i), true));
 }
 function nope(i) {
-  wrong++; feel(2); move('drop');
+  wrong++; feel(); move('drop');
   if (wrong < 4) { say.textContent = WORRIES[i][2]; return pick(`It didn’t happen. He’s now ${TITLES[wrong]}.`); }
-  feel(3); say.textContent = 'I quit. I bought a shirt.';
-  show('He’s retired. In the app, it takes 30 wrong guesses.', button('Hire him back', () => { wrong = 0; used.clear(); feel(0); move('drop'); say.textContent = 'I’m Gerald. I have NEVER been wrong.'; pick(); }, true));
+  feel(); say.textContent = 'I quit. I bought a shirt.';
+  show('He’s retired. In the app, it takes 30 wrong guesses.', button('Hire him back', () => { wrong = 0; used.clear(); feel(); move('drop'); say.textContent = 'I’m Gerald. I have NEVER been wrong.'; pick(); }, true));
 }
 pick();
 
@@ -51,7 +51,7 @@ if (!calm) addEventListener('load', async () => {
   try {
     await new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'rive/rive.js'; s.onload = ok; s.onerror = no; document.head.append(s); });
     const R = window.rive; R.RuntimeLoader.setWasmUrl('rive/rive.wasm');
-    const buffer = await fetch('rive/pigeon.riv').then(r => r.ok ? r.arrayBuffer() : Promise.reject(r.status));
+    const buffer = await fetch(`rive/pigeon.riv?v=${window.RIV_V || ''}`).then(r => r.ok ? r.arrayBuffer() : Promise.reject(r.status));
     const seen = new IntersectionObserver(es => es.forEach(e => e.target.run?.(e.isIntersecting)), { rootMargin: '60px' });
     const wake = (box, start) => new Promise(done => {
       const canvas = document.createElement('canvas'); canvas.setAttribute('aria-hidden', 'true'); box.append(canvas);
@@ -64,7 +64,7 @@ if (!calm) addEventListener('load', async () => {
       }, onLoadError: () => canvas.remove() });
     });
     wake(bird, () => ({ career: wrong, mood })).then(set => { hero = set; look(); });
-    document.querySelectorAll('[data-stage]').forEach(b => wake(b, () => ({ career: +b.dataset.stage, mood: [0, 0, 2, 2, 3][b.dataset.stage] })));
+    document.querySelectorAll('[data-stage]').forEach(b => wake(b, () => ({ career: +b.dataset.stage, mood })));
   } catch (e) { console.warn('Animation', e); }
 });
 
