@@ -101,6 +101,7 @@ footer{background:var(--ink);color:#fff;padding:48px 0}
 footer .wrap{display:flex;flex-wrap:wrap;gap:20px 48px;justify-content:space-between;align-items:center}
 footer nav{display:flex;flex-wrap:wrap;gap:4px 26px}
 footer nav a{padding:10px 0;text-decoration:none;opacity:.85}footer nav a:hover{opacity:1;text-decoration:underline}
+footer .social{gap:12px}footer .social a{display:grid;place-items:center;width:44px;height:44px;padding:0;border-radius:50%;background:rgba(255,255,255,.1);opacity:1;transition:background .2s,transform .2s}footer .social a:hover{background:rgba(255,255,255,.2);transform:translateY(-2px);text-decoration:none}footer .social svg{width:20px;height:20px}
 footer small{font-size:14px;flex-basis:100%;opacity:.6;line-height:1.5}
 
 /* getting the app */
