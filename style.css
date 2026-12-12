@@ -43,7 +43,7 @@ h1{font-size:clamp(46px,6vw,80px);letter-spacing:-.01em}
 .floor :focus-visible{outline-color:#fff}
 .ask{width:min(940px,100% - 32px);margin:0 auto}
 .ask>p{font-weight:800;font-size:15px;text-transform:uppercase;letter-spacing:.12em;opacity:.85;margin-bottom:16px;text-wrap:balance}
-.chips{display:flex;justify-content:center;gap:12px}
+.chips{display:flex;justify-content:center;gap:12px}.chips.end{flex-wrap:wrap;align-items:center}
 .btn{font:800 16px/1.2 Nunito,sans-serif;color:var(--ink);background:#fff;border:0;border-radius:99px;padding:14px 24px;min-height:52px;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.22);transition:background-color .2s,transform .1s}
 .btn:hover:not(:disabled){background:#FFF1E8}.btn:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.22)}
 .btn:disabled{background:rgba(255,255,255,.16);color:rgba(255,255,255,.55);box-shadow:none;cursor:default;text-decoration:line-through}
@@ -150,7 +150,7 @@ a.soon{text-decoration:none}a.soon:hover{background:#3d335c}
  .gerald{width:190px}
  .bubble{right:auto;left:50%;top:auto;bottom:calc(100% + 16px);transform:translateX(-50%);width:min(300px,88vw);font-size:19px;text-align:center}
  .bubble::after{right:auto;left:50%;top:auto;bottom:-14px;margin-left:-10px;border-width:0 4px 4px 0}
- .chips{display:grid;grid-template-columns:1fr 1fr}
+ .chips{display:grid;grid-template-columns:1fr 1fr}.chips.end{display:flex;flex-direction:column}
  .btn{padding:12px 10px;font-size:15px;border-radius:18px}
  .steps,.two{grid-template-columns:1fr}
  .how::before{height:74%}.steps{gap:56px;margin-top:40px}

@@ -18,6 +18,10 @@ const look = () => { still.src = `img/bird-0-${wrong}.webp`; still.alt = ALTS[wr
 function button(text, press, main) {
   const b = document.createElement('button'); b.className = main ? 'btn main' : 'btn'; b.type = 'button'; b.textContent = text; b.onclick = press; return b;
 }
+function store() { // Apple's badge, as supplied
+  const a = document.createElement('a'); a.className = 'store'; a.href = 'https://apps.apple.com/app/id6844433764';
+  const i = new Image(179, 60); i.src = 'img/app-store-badge.svg'; i.alt = 'Download on the App Store'; a.append(i); return a;
+}
 function show(text, ...kids) {
   const p = document.createElement('p'); p.textContent = text;
   const had = ask.contains(document.activeElement);
@@ -37,7 +41,10 @@ function nope(i) {
   wrong++; feel(); move('drop');
   if (wrong < 4) { say.textContent = WORRIES[i][2]; return pick(`It didn’t happen. He’s now ${TITLES[wrong]}.`); }
   feel(); say.textContent = 'I quit. I bought a shirt.';
-  show('He’s retired. In the app, it takes 30 wrong guesses.', button('Hire him back', () => { wrong = 0; used.clear(); feel(); move('drop'); say.textContent = 'I’m Gerald. I have NEVER been wrong.'; pick(); }, true));
+  // The payoff, so the way to the real thing goes right here.
+  const row = document.createElement('div'); row.className = 'chips end';
+  row.append(store(), button('Hire him back', () => { wrong = 0; used.clear(); feel(); move('drop'); say.textContent = 'I’m Gerald. I have NEVER been wrong.'; pick(); }));
+  show('He’s retired. In the app, it takes 30 wrong guesses. Give him your real worries.', row);
 }
 pick();
 
