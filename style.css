@@ -165,3 +165,17 @@ a.soon{text-decoration:none}a.soon:hover{background:#3d335c}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#bird,.hero *{animation:none!important}.rise{opacity:1;transform:none;transition:none}}
 @media(max-width:350px){.top{flex-wrap:wrap}}
+
+/* links/: the link-in-bio page */
+.links{background:linear-gradient(#B8E2F8,#FFF3E6 70%)}
+.links .hub{width:min(460px,100% - 36px);margin:0 auto;padding:36px 0 56px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px}
+.links .pic{width:170px;margin-bottom:-6px}
+.links h1{font-size:46px}
+.links .hub>p{font-size:18px;max-width:22em}
+.links .where{font-size:14px;opacity:.75;max-width:26em;line-height:1.4}
+.links ul{list-style:none;margin:10px 0 0;padding:0;width:100%;display:grid;gap:12px}
+.links .btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:12px 20px;border-radius:999px;background:#fff;color:var(--ink);font-weight:800;font-size:18px;text-decoration:none;box-shadow:0 4px 0 var(--plum);border:3px solid var(--ink);transition:transform .15s,box-shadow .15s}
+.links .btn:hover{transform:translateY(-2px);box-shadow:0 6px 0 var(--plum)}
+.links .btn:active{transform:translateY(2px);box-shadow:0 2px 0 var(--plum)}
+.links .btn svg{width:22px;height:22px}
+.links .btn svg [fill="var(--ink)"]{fill:#fff}
